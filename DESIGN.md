@@ -257,3 +257,11 @@ Two settings at the top of the launch block in `index.html` switch features on: 
 - **Visit count:** one cookieless request per page view (the page name, referrer and screen width). The privacy text that says "no analytics" switches to "What we count" automatically when the code is set.
 - **Add to Home Screen:** a card above the tab bar on the second visit, in the browser only, never in the installed app. iPhone shows the Share instructions; Android shows an Install button. Closing it means it never shows again.
 - **Sharing:** title, description and `og.png` (1,200 × 630) for link previews.
+
+### Sources and framing (content rules)
+
+- Beliefs are always attributed ("Hermetic writers taught…", "Dante compared…"); the app's own voice never states an old belief as fact.
+- Legendary attributions say so ("attributed to Hermes Trismegistus").
+- About lists which correspondences are historical and which are the app's own.
+- Perennialism is named as a way of reading the traditions, not presented as their shared view.
+- The app does not quote Traditionalist authors such as René Guénon or Julius Evola, and marketing copy never uses "Tradition" with a capital T.
