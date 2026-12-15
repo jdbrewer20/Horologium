@@ -232,3 +232,7 @@ One line of intro, then the seven days as a list of "More" drop-downs: the plane
 ### Inside drop-downs
 
 Paragraphs, lists and definition lists inside any drop-down are spaced 12px apart. A source line stays 8px under the text it belongs to. Text retold from a source says so ("Retold from Dante’s Convivio, book 2"), names the person whose view it is in its first words ("Dante compared…"), and never states an old belief as fact.
+
+### Menu
+
+The menu holds the app's own structure (About, the 7 days, the 7 virtues, the 7 arts) and housekeeping (Sources, Legal and privacy, Settings). Supporting reference pages such as the 4 elements are not in the menu; they open from where their subject appears, such as "About the four elements" under Element in the day window and on Sky's year wheel.
