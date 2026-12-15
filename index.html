@@ -1224,7 +1224,7 @@ details :is(p,dl,ul,ol)+:is(p,dl,ul,ol):not(.more-src):not(.ssrc){margin-top:var
           <h2 id="stHead">Settings</h2>
           <div class="setrow"><p class="setlab">Location</p><div id="placeSlot"></div><p class="sethint">Sun, moon and prayer times are worked out for this place.</p></div>
           <div class="setrow"><p class="setlab" id="apLab">Appearance</p><div class="seg" role="group" aria-labelledby="apLab" id="themeSeg"><button data-t="auto">Automatic</button><button data-t="light">Light</button><button data-t="dark">Dark</button></div><p class="sethint">Automatic follows your phone’s setting.</p></div>
-          <div class="setrow"><p class="setlab" id="sndLab">Sound on the home star</p><div class="seg" role="group" aria-labelledby="sndLab" id="sndSeg"><button data-s="off">Off</button><button data-s="on">On</button></div><p class="sethint">Tapping a day plays its planet’s musical note. Your phone’s silent switch turns it off too.</p></div>
+          
           <div class="setrow"><p class="setlab" id="prLab">Prayers</p><div class="seg" role="group" aria-labelledby="prLab" id="prSeg"><button data-p="mixed">Mixed</button><button data-p="christian">Christian</button></div><p class="sethint">Choose the prayer at Prime, the sunrise prayer. Mixed sometimes draws on the wider tradition. Christian keeps every prayer Christian.</p></div>
         </section>
       </div>
@@ -2147,8 +2147,7 @@ async function playLS(ev,btn){try{if(!await harpReady()){say('This browser can�
 /* ---------- planet notes: Nicomachus's seven-string lyre, Saturn lowest, the Moon highest; Pythagorean ratios to C3 ---------- */
 const PNOTE={6:['E',81/64,'first'],4:['F',4/3,'second'],2:['G',3/2,'third'],0:['A',27/16,'fourth'],5:['B♭',16/9,'fifth'],3:['C',2,'sixth'],1:['D',9/4,'seventh']};
 let pnOut=null;async function planetNote(dow){try{if(!await harpReady()){say('This browser can’t play sound.');return;}}catch(e){say('This browser can’t play sound.');return;}
-  if(pnOut){try{pnOut.disconnect();}catch(e){}}const t=actx.currentTime+.04,f=C3*PNOTE[dow][1],dry=actx.createGain(),cv=actx.createConvolver(),wet=actx.createGain();pnOut=actx.createGain();pnOut.gain.setValueAtTime(0,t);pnOut.gain.linearRampToValueAtTime(1,t+.06);cv.buffer=droneVerb();dry.gain.value=.4;wet.gain.value=.25;const lim=actx.createDynamicsCompressor();lim.threshold.value=-24;lim.knee.value=12;lim.ratio.value=8;lim.attack.value=.003;lim.release.value=.4;pnOut.connect(dry);pnOut.connect(cv);cv.connect(wet);dry.connect(lim);wet.connect(lim);lim.connect(actx.destination);harpNote(f,t,.6,pnOut);[[1,.03],[2,.009]].forEach(([h,a])=>{const o=actx.createOscillator(),g=actx.createGain();o.type='sine';o.frequency.value=f*h;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(a,t+.03);g.gain.exponentialRampToValueAtTime(.0001,t+5.5);o.connect(g);g.connect(pnOut);o.start(t);o.stop(t+5.6);});}
-const sndOn=()=>{try{return localStorage.getItem('horo:sound')==='on';}catch(e){return false;}};
+  if(pnOut){try{pnOut.disconnect();}catch(e){}}const t=actx.currentTime+.04;pnOut=actx.createGain();const lim=actx.createDynamicsCompressor();lim.threshold.value=-24;lim.knee.value=12;lim.ratio.value=8;lim.attack.value=.003;lim.release.value=.4;pnOut.connect(lim);lim.connect(actx.destination);harpNote(C3*PNOTE[dow][1],t,.6,pnOut);}
 document.addEventListener('click',e=>{const b=e.target.closest('.playn:not(.drone)');if(b)planetNote(+b.dataset.dow);});
 /* ---------- drone (after the Byzantine ison): the day's planet note and the octave below, hummed, in a church echo, swelling six times a minute; stops after five minutes ---------- */
 let droneJ=-1,droneLive=null,droneRv=null,droneRaf=0;
@@ -2405,9 +2404,7 @@ document.querySelectorAll('.tabs a[data-v="today"],.tabs a[data-v="home"],.tabs 
   {const TK='horo:theme',getT=()=>{try{return localStorage.getItem(TK)||'auto';}catch(e){return 'auto';}},root=document.documentElement;
    const paint=()=>{const t=getT();$('themeSeg').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.t===t)));};
    const apply=()=>{const t=getT();if(t==='auto'){if(root.hasAttribute('data-theme'))root.removeAttribute('data-theme');}else if(root.getAttribute('data-theme')!==t)root.setAttribute('data-theme',t);};
-   {const sp=()=>$('sndSeg').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.s===(sndOn()?'on':'off'))));sp();$('sndSeg').onclick=e=>{const b=e.target.closest('button[data-s]');if(!b)return;try{localStorage.setItem('horo:sound',b.dataset.s);}catch(err){}sp();};}
-{const pp=()=>$('prSeg').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.p===(prChr()?'christian':'mixed'))));pp();$('prSeg').onclick=e=>{const b=e.target.closest('button[data-p]');if(!b)return;try{localStorage.setItem('horo:prayers',b.dataset.p);}catch(err){}pp();render();};}
-$('themeSeg').onclick=e=>{const b=e.target.closest('button[data-t]');if(!b)return;try{localStorage.setItem(TK,b.dataset.t);}catch(err){}apply();paint();};
+   $('themeSeg').onclick=e=>{const b=e.target.closest('button[data-t]');if(!b)return;try{localStorage.setItem(TK,b.dataset.t);}catch(err){}apply();paint();};
    new MutationObserver(()=>{const t=getT();if(t!=='auto'&&root.getAttribute('data-theme')!==t)root.setAttribute('data-theme',t);}).observe(root,{attributes:true,attributeFilter:['data-theme']});
    apply();paint();}
   {const DCV={0:['#8A6500','#F2C14E'],1:['#56637A','#D6DCE6'],2:['#B02A22','#EE5A52'],3:['#8A2F94','#D27FD9'],4:['#2A5FA8','#7FB2F0'],5:['#1F7043','#6CCB8E'],6:['#2E3347','#8F97B0']};
@@ -2537,7 +2534,7 @@ addEventListener('resize',()=>requestAnimationFrame(fitHome));
 function show(v){if(!VIEWS.includes(v))v='home';if(v!=='study'&&lessonDay){lessonDay=null;renderStudy();}VIEWS.forEach(n=>{$('v-'+n).hidden=n!==v;});
   document.querySelectorAll('.tabs a').forEach(a=>a.setAttribute('aria-current',a.dataset.v===v?'page':'false'));if(v==='week')centerNat();if(v==='today')carReset('car');if(v==='study')carReset('acar');if(v==='home')requestAnimationFrame(fitHome);}
 
-{const st=$('star');const go=n=>{if(!n)return;const d=+n.dataset.dow,mon=addDays(sel,-((wd(sel)+6)%7)),s=addDays(mon,(d+6)%7);st.querySelectorAll('.snode.lit').forEach(x=>x.classList.remove('lit'));n.classList.add('lit');if(sndOn())planetNote(d);openDay(s,n);};
+{const st=$('star');const go=n=>{if(!n)return;const d=+n.dataset.dow,mon=addDays(sel,-((wd(sel)+6)%7)),s=addDays(mon,(d+6)%7);st.querySelectorAll('.snode.lit').forEach(x=>x.classList.remove('lit'));n.classList.add('lit');openDay(s,n);};
   st.addEventListener('click',e=>go(e.target.closest('.snode')));
   st.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){const n=e.target.closest('.snode');if(n){e.preventDefault();go(n);}}});
   new MutationObserver(()=>{if($('dayDlg').hidden)st.querySelectorAll('.snode.lit').forEach(x=>x.classList.remove('lit'));}).observe($('dayDlg'),{attributes:true,attributeFilter:['hidden']});}
