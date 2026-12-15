@@ -244,3 +244,7 @@ Built like the gods page: one line of intro, seven "More" drop-downs, then the b
 - **Virtue, opened:** Shadow, then Metal.
 - **Art, opened:** its definition, then Its master (the name in bold, from the Royal Portal of Chartres) and Its planet.
 - **Sources are credited once,** at the end of the page, not on every item.
+
+### Sources
+
+A search box, then one "More" drop-down per part of the app where works are used (Prayer and scripture, The days and their gods, Character), then a "Study" label with one per art. Each group lists authors A–Z, once each, with their works beneath; a muted line gives the translation ("Our translation" or the translator) and marks "Further reading" or "Further listening". Every work is tagged in the data with where the app uses it, so a work can appear in more than one group. Search matches author or title, ignores accents, and labels each result with where it is used.
