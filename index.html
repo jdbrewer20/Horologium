@@ -269,7 +269,7 @@ body{padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}
 .nowhint,.nownext{margin:0;color:var(--muted);font-size:14px;max-width:60ch}
 .about summary{cursor:pointer;font:400 17px var(--f-body);min-height:44px;display:flex;align-items:center;gap:8px;list-style:none}
 .about summary::-webkit-details-marker{display:none}
-.about summary::after{content:'';width:8px;height:8px;margin:0 6px 4px auto;border-right:2px solid var(--sun);border-bottom:2px solid var(--sun);transform:rotate(45deg);flex:none}
+.about summary::after{content:'';width:8px;height:8px;margin:0 6px 4px auto;border-right:2px solid var(--ink);border-bottom:2px solid var(--ink);transform:rotate(45deg);flex:none}
 .about[open] summary::after{transform:rotate(-135deg);margin-bottom:-4px}
 .about p{margin:10px 0 0;max-width:62ch}
 .aboutset{gap:0}
@@ -420,7 +420,7 @@ html,body{overflow-x:clip}
 .vlist div>span{font-size:14.5px;color:var(--muted)}
 .vlist .sinw{font-style:normal}
 .vlist .eg{flex:none;width:40px;height:40px;display:grid;place-items:center;border-radius:50%;background:var(--chip)}
-.vlist .eg svg{width:22px;height:22px;fill:none;stroke:var(--sun);stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round}
+.vlist .eg svg{width:22px;height:22px;fill:none;stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round}
 .prlist{list-style:none;margin:0;padding:0}
 .prlist li{padding:14px 0;border-top:1px solid var(--line)}
 .prlist li:first-child{border-top:0;padding-top:0}
@@ -642,7 +642,7 @@ a.xlink::after,a.glink::after{content:"\2192";text-decoration:none;display:inlin
 a.xlink:hover::after,a.glink:hover::after{transform:translateX(3px)}
 a.glink{min-height:36px;margin-top:2px;font-size:14px}
 .skyv{margin:0}
-.skyv a,#aboutBody a[data-go],#aboutBody a[data-sheet]{color:inherit;text-decoration:underline;text-underline-offset:3px}
+.skyv a,#aboutBody a[data-go],#aboutBody a[data-sheet],#aboutBody a[data-god]{color:inherit;text-decoration:underline;text-underline-offset:3px}
 /* dialog motion */
 @media (prefers-reduced-motion:reduce){a.xlink::after,a.glink::after{transition:none}}
 
