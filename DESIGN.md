@@ -120,7 +120,7 @@ Spacing uses one 4px-based scale.
 | **Button** | A pill or a 44px circle with a 1px border | Actions: previous, next, close, play | Labels are plain verbs or nouns, and never read as already done |
 | **Badge** (`symBadge`) | A circle in the day colour with a planet, virtue or art icon | Page headers, the day window, lists of the seven | Not as decoration in body text |
 | **Moon badge** (`mbadge`) | The moon in its current phase, 44px, drawn with the same shapes as the Sky page moon | The Sky page header, where the other main pages have a badge | Not in body text |
-| **Grouped box** (`tbox panel`) | A standard panel holding two related sections, with the usual gap between them | Background reading that belongs together, such as "Why X matters" with "X and its planet" on Study | Not for a page's main task. To do: make it look different from other boxes |
+| **More drop-down** (`more`) | A row between two hairlines: a symbol in the day colour (no circle, so it never competes with the page badge), a bold title and a muted subtitle saying what is inside, and a chevron. Opens in place; the text lines up under the title | Optional extras that support the page without being the main task, such as Dante's pairing of the art and its planet on Study. Shared by all arts and lessons | Not for anything people must read to do the task. 48px above and below when it stands between sections |
 | **Disclosure** (`details`) | A row with a chevron | FAQs, prayers under each hour, "Show answer" | Not for anything people need first |
 | **Chip** | A small rounded label, such as "Now" | Live state only | Not for categories or tags |
 | **Day window** | A dialog for one day: virtue, art, correspondences (metal, element, season, old date), feasts, sky | Tapping a star, a calendar day, or "More about today" on Home | — |
@@ -203,7 +203,7 @@ A small static SVG placed after a named paragraph of a lesson (set in `LFIG`). D
 
 ### Home layout
 
-The week star is the way into the app. It has no card and sits on the page background at the full content width. Planet circles are at least 44px across so each is a comfortable tap target, with the day labels set well clear of them. A single line under it, "Tap a day to open it.", says what the star does.
+The week star is the way into the app. It has no card and sits on the page background at the full content width. Planet circles are at least 44px across so each is a comfortable tap target, with the day labels set well clear of them. A single line under it, "Tap a day to open it", says what the star does. It is an instruction, so it has no full stop and uses the light weight (300) in the muted colour.
 
 On phones the star fills the first screen, centred between the date and the tab bar. The top 20px of "Today at a glance" peeks above the tab bar to show there is more below. The glance list is a summary for people who scroll; the day window is the full version.
 
@@ -220,3 +220,7 @@ The app saves the date it was first opened (`horo:since`, on the phone only). Pe
 ### Links between pages
 
 A link to another page says what you will do there, starting with a verb, and names the day's virtue or art with a capital: "Practise Patience today", "Learn about Music", "Look at today’s sky", "See the feasts ahead", "Read Monday’s lesson". The same action uses the same words wherever it appears. Never "Go to [page]".
+
+### Study page
+
+The intro defines the art and says why it matters in one paragraph, then a muted line on when it comes round. A "More" drop-down follows ("Music and Mars"), then the week's lesson. There is no jump link to the lesson, because it starts on the first screen or just below.
