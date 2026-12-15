@@ -119,6 +119,8 @@ Spacing uses one 4px-based scale.
 | **Inline link** | An underlined word inside a sentence | When the sentence already names the place, such as "today's virtue, kindness" | Not for more than one link in a sentence |
 | **Button** | A pill or a 44px circle with a 1px border | Actions: previous, next, close, play | Labels are plain verbs or nouns, and never read as already done |
 | **Badge** (`symBadge`) | A circle in the day colour with a planet, virtue or art icon | Page headers, the day window, lists of the seven | Not as decoration in body text |
+| **Moon badge** (`mbadge`) | The moon in its current phase, 44px, drawn with the same shapes as the Sky page moon | The Sky page header, where the other main pages have a badge | Not in body text |
+| **Grouped box** (`tbox panel`) | A standard panel holding two related sections, with the usual gap between them | Background reading that belongs together, such as "Why X matters" with "X and its planet" on Study | Not for a page's main task. To do: make it look different from other boxes |
 | **Disclosure** (`details`) | A row with a chevron | FAQs, prayers under each hour, "Show answer" | Not for anything people need first |
 | **Chip** | A small rounded label, such as "Now" | Live state only | Not for categories or tags |
 | **Day window** | A dialog for one day: virtue, art, correspondences (metal, element, season, old date), feasts, sky | Tapping a star, a calendar day, or "More about today" on Home | — |
@@ -126,6 +128,8 @@ Spacing uses one 4px-based scale.
 | **Location button** | A pill with a crosshair icon: "Use my location" | In the introduction and the Settings place panel, beside "Choose a place" | Never ask for location without saying why and that it stays on the phone |
 | **Copy button** | A pill with an icon and the word Copy | Text people will want to carry with them: today's intention | Not on body text in general |
 | **Status message** (`toast`) | A short message above the tab bar that a screen reader announces, then fades | To confirm an action that changes nothing on screen, such as "Intention copied" | Never for errors that need action, and never instead of changing a button's label |
+| **Listen box** (`listen`) | A bordered box labelled Listen, with rows of a label and a Play button | Music lessons, where hearing the idea makes it clear | Never plays by itself |
+| **Monochord** (`mono`) | One string with a stop for each chosen length; length buttons in one fixed row that toggle on and off (corner tick, day-colour border; nothing moves when selected); a full-width dark Together button that plays the chosen lengths as a chord; a caption saying the length and ratio | Lessons about ratios of a string: the octave, the fifth and the fourth | Keep to the fractions the lesson teaches |
 | **Reference entry** (`dgod`) | A badge in the day colour, the name, then labelled rows (`gdl`): each label above its text | The 7 days and their gods, and any page that compares the same facts across the seven days | Every entry ends with "How sure we are" when its facts rest on thin or late sources |
 | **Sheet** (About and its pages) | A dialog for reference pages | Menu items | Not for the daily practice |
 | **Tab bar** | Five tabs with an icon and a one-word label | Main navigation | No sixth tab |
@@ -192,3 +196,23 @@ Spacing uses one 4px-based scale.
 | `icon-192.png`, `icon-512.png`, `apple-touch-icon.png` | Home-screen icons |
 | `FONT-LICENCES.txt` | Licences for the embedded fonts |
 | `DESIGN.md` | This file |
+
+### Lesson diagram (`lfig`)
+
+A small static SVG placed after a named paragraph of a lesson (set in `LFIG`). Day colour marks the notes or parts the text is about; everything else is neutral. Always has an `aria-label` that says the same thing in words, and a one-line caption that tells the reader how to read it.
+
+### Home layout
+
+The week star is the way into the app. It has no card and sits on the page background at the full content width. Planet circles are at least 44px across so each is a comfortable tap target, with the day labels set well clear of them. A single line under it, "Tap a day to open it.", says what the star does.
+
+On phones the star fills the first screen, centred between the date and the tab bar. The top 20px of "Today at a glance" peeks above the tab bar to show there is more below. The glance list is a summary for people who scroll; the day window is the full version.
+
+### Past lessons
+
+The app saves the date it was first opened (`horo:since`, on the phone only). People who used the app before this feature count from the day before it arrived. Any day from then up to yesterday is unlocked: its day window shows "Go to this day’s lesson" under Liberal art. Locked and future days show nothing, not a greyed-out button. Study then shows that day's date with "Past lesson", the day's own colour and a "Back to today’s lesson" link. Leaving Study returns it to today.
+
+### Links that move you
+
+- **Within a page:** the page glides to the target over 450–900ms (longer for longer distances) with a gentle ease in and out. Touching, scrolling or pressing a key stops it at once.
+- **To another page:** the new page opens at the target straight away and fades up 8px into place over 360ms. Tabs work the same way.
+- **Reduced motion:** both jump straight there, with no glide or fade.
