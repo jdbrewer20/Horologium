@@ -227,4 +227,8 @@ The intro defines the art and says why it matters in one paragraph, then a muted
 
 ### The 7 days and their gods
 
-One line of intro, then the seven days as a list of "More" drop-downs: the planet symbol in that day's colour, the day, and its Roman and English gods ("Mars · Tīw"). Today's day is open when the page opens, and "About Tuesday's gods" opens the page with that day expanded. The history and the general "How sure we are" sit at the end as two more drop-downs, 48px below the list. Stacked drop-downs share a single hairline between them.
+One line of intro, then the seven days as a list of "More" drop-downs: the planet symbol in that day's colour, the day, and its Roman and English gods ("Mars · Tīw"). All days start closed, because this is a reference page, not a tracker; today is already shown everywhere else. The one exception: "About Tuesday's gods" opens the page with that day expanded. The history and the general "How sure we are" sit at the end as two more drop-downs, 48px below the list. Stacked drop-downs share a single hairline between them.
+
+### Inside drop-downs
+
+Paragraphs, lists and definition lists inside any drop-down are spaced 12px apart. A source line stays 8px under the text it belongs to. Text retold from a source says so ("Retold from Dante’s Convivio, book 2"), names the person whose view it is in its first words ("Dante compared…"), and never states an old belief as fact.
