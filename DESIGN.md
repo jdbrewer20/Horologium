@@ -236,3 +236,11 @@ Paragraphs, lists and definition lists inside any drop-down are spaced 12px apar
 ### Menu
 
 The menu holds the app's own structure (About, the 7 days, the 7 virtues, the 7 arts) and housekeeping (Sources, Legal and privacy, Settings). Supporting reference pages such as the 4 elements are not in the menu; they open from where their subject appears, such as "About the four elements" under Element in the day window and on Sky's year wheel.
+
+### The 7 virtues and the 7 liberal arts
+
+Built like the gods page: one line of intro, seven "More" drop-downs, then the background at the end. Each row shows the icon as a line drawing in the day's colour (no circle) and a subtitle with the day and one new fact: what the virtue means ("Tuesday · calm and endurance") or the art's family ("Tuesday · quadrivium"). Nothing in the subtitle is repeated inside.
+
+- **Virtue, opened:** Shadow, then Metal.
+- **Art, opened:** its definition, then Its master (the name in bold, from the Royal Portal of Chartres) and Its planet.
+- **Sources are credited once,** at the end of the page, not on every item.
