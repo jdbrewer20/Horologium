@@ -216,3 +216,7 @@ The app saves the date it was first opened (`horo:since`, on the phone only). Pe
 - **Within a page:** the page glides to the target over 450–900ms (longer for longer distances) with a gentle ease in and out. Touching, scrolling or pressing a key stops it at once.
 - **To another page:** the new page opens at the target straight away and fades up 8px into place over 360ms. Tabs work the same way.
 - **Reduced motion:** both jump straight there, with no glide or fade.
+
+### Links between pages
+
+A link to another page says what you will do there, starting with a verb, and names the day's virtue or art with a capital: "Practise Patience today", "Learn about Music", "Look at today’s sky", "See the feasts ahead", "Read Monday’s lesson". The same action uses the same words wherever it appears. Never "Go to [page]".
