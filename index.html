@@ -214,7 +214,7 @@ body{padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}
 .hkey{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13.5px;color:var(--muted)}
 .hkey .hk-t{flex-basis:100%}
 .hkey b{color:var(--ink);font-weight:400;font-size:16px}
-.hnow{margin:0;background:var(--soft);border-radius:12px;padding:10px 14px}
+.hnow{margin:0;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:var(--s-3) var(--s-5)}#hours{gap:0!important}.hlab{margin:var(--s-5) 0 var(--s-1);font-size:14px;color:var(--muted)}.hlist{list-style:none;margin:0;padding:0}.hlist li{display:grid;grid-template-columns:56px 1fr;gap:var(--s-3);padding:var(--s-2) 0;border-top:1px solid var(--line)}.hlist li:first-child{border-top:0}.hlist .ht{font-family:var(--f-data);font-variant-numeric:tabular-nums;color:var(--muted)}.hlist b{font-weight:400}.hown{margin:var(--s-5) 0 0;color:var(--muted)}
 .mhead{display:flex;align-items:center;gap:10px}.mhead h2{flex:1}
 .mhead button{min-width:44px;min-height:44px;padding:0;font-size:20px}
 .labour{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:6px}
@@ -966,7 +966,7 @@ details :is(p,dl,ul,ol)+:is(p,dl,ul,ol):not(.more-src):not(.ssrc){margin-top:var
 
   <section id="sHours" aria-label="Planetary hours">
     <h2>Planetary hours</h2>
-    <p class="lede">Daylight is split into twelve hours and night into twelve more, each ruled by a planet in turn. The first hour after sunrise belongs to the day’s own planet. Each square is one hour, read left to right. When an hour comes round, so does its virtue.</p>
+    <p class="lede">In the old scheme, daylight and night each have twelve hours, given to the planets in turn from slowest to fastest: Saturn, Jupiter, Mars, the Sun, Venus, Mercury and the Moon. The first hour after sunrise goes to the day’s own planet.</p>
     <div class="hours" id="hours"></div>
   </section>
 </div>
@@ -2510,10 +2510,14 @@ function renderVirtue(st,stY,isToday){
 
   const cell=x=>`<div class="cell${x.k>=12?' night':''}${x.k===0?' ruler':''}${cur&&!pre&&x.k===cur.k?' now':''}" title="${VP[x.p].planet}, ${tm(x.t0)}–${tm(x.t1)}" style="${pcv(VP[x.p])}">${sy(VP[x.p].sym)}</div>`;
   const mins=x=>Math.round(x/6e4);
-  $('hours').innerHTML=`<div class="hrow"><div class="lab">Day hours · ${tm(h.rise)} to ${tm(h.set)}, ${mins(h.dl)} min each</div><div class="cells">${h.out.slice(0,12).map(cell).join('')}</div></div>
-    <div class="hrow"><div class="lab">Night hours · ${tm(h.set)} to ${tm(h.next)}, ${mins(h.nl)} min each</div><div class="cells">${h.out.slice(12).map(cell).join('')}</div></div>
-    <div class="hkey"><span class="hk-t">The planets take turns in this order, slowest to fastest:</span>${VP.map(p=>`<span><b style="${pcv(p)}">${sy(p.sym)}</b> ${p.planet.replace('the ','')} · ${p.virtue.toLowerCase()}</span>`).join('')}</div>`;
-  if(cur){const q=VP[cur.p];$('hours').insertAdjacentHTML('afterbegin',`<p class="hnow"><b>Now:</b> ${sy(q.sym)} the hour of ${q.planet}, until ${tm(cur.t1)}. A nudge toward ${q.virtue.toLowerCase()}.</p>`);}
+  {const P=x=>VP[x.p],row=x=>`<li${cur&&!pre&&x.k===cur.k?' class="on"':''}><span class="ht">${tm(x.t0)}</span><span><b style="${pcv(P(x))}">${sy(P(x).sym)}</b> ${P(x).planet.replace(/^the /,'The ')} · ${P(x).virtue.toLowerCase()}</span></li>`;
+  const own=h.out.filter(x=>x.p===h.out[0].p);let html='';
+  if(cur&&!pre){const q=VP[cur.p],up=h.out.filter(x=>x.k>cur.k).slice(0,3),again=own.find(x=>x.k>cur.k);
+    html=`<p class="hnow"><b>Now:</b> ${sy(q.sym)} the hour of ${q.planet}, until ${tm(cur.t1)}. A moment to practise ${q.virtue.toLowerCase()}.</p>`+
+      (up.length?`<p class="hlab">Coming up</p><ul class="hlist">${up.map(row).join('')}</ul>`:'')+
+      (again?`<p class="hown">${P(again).planet.replace(/^the /,'The ')}, ${isToday?'today’s':'this day’s'} planet, rules again at ${tm(again.t0)}.</p>`:'');}
+  else{const p0=P(h.out[0]);html=`<p class="hown">${p0.planet.replace(/^the /,'The ')} rules this day’s hours at ${own.map(x=>tm(x.t0)).join(', ')}.</p>`;}
+  $('hours').innerHTML=html;}
 
   const ot=[st.dawn,h.rise,h.out[3].t0,h.out[6].t0,h.out[9].t0,h.set,Math.max(st.dusk??0,midnight(sel.y,sel.m,sel.d)+21.5*HOUR)];
   let nx=-1;if(isToday)ot.forEach((t,j)=>{if(t!=null&&t<=now)nx=j;});
