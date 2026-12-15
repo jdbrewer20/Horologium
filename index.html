@@ -2141,13 +2141,12 @@ async function harpReady(){asMedia();if(!actx){const AC=window.AudioContext||win
 function harpNote(f,t,g,out){let best='C3',bd=9;for(const k in HARPF){const d=Math.abs(Math.log2(f/HARPF[k]));if(d<bd){bd=d;best=k;}}
   const src=actx.createBufferSource(),gn=actx.createGain();src.buffer=harpBuf[best];src.playbackRate.value=f/HARPF[best];gn.gain.value=.7*g;src.connect(gn).connect(out);src.start(t);return src;}
 async function playLS(ev,btn){try{if(!await harpReady()){say('This browser can’t play sound.');return;}}catch(e){say('This browser can’t play sound.');return;}
-  if(lsGo){try{lsGo.disconnect();}catch(e){}}const out=actx.createGain();out.connect(actx.destination);lsGo=out;
+  if(lsGo){try{lsGo.disconnect();}catch(e){}}const out=actx.createGain();out.gain.value=.5;out.connect(actx.destination);lsGo=out;
   const t0=actx.currentTime+.08;ev.forEach(([t,rs,g])=>rs.forEach(r=>harpNote(C3*r,t0+t,g/Math.sqrt(rs.length),out)));}
 
 /* ---------- planet notes: Nicomachus's seven-string lyre, Saturn lowest, the Moon highest; Pythagorean ratios to C3 ---------- */
 const PNOTE={6:['E',81/64,'first'],4:['F',4/3,'second'],2:['G',3/2,'third'],0:['A',27/16,'fourth'],5:['B♭',16/9,'fifth'],3:['C',2,'sixth'],1:['D',9/4,'seventh']};
-let pnOut=null;async function planetNote(dow){try{if(!await harpReady()){say('This browser can’t play sound.');return;}}catch(e){say('This browser can’t play sound.');return;}
-  if(pnOut){try{pnOut.disconnect();}catch(e){}}const t=actx.currentTime+.04;pnOut=actx.createGain();const lim=actx.createDynamicsCompressor();lim.threshold.value=-24;lim.knee.value=12;lim.ratio.value=8;lim.attack.value=.003;lim.release.value=.4;pnOut.connect(lim);lim.connect(actx.destination);harpNote(C3*PNOTE[dow][1],t,.6,pnOut);}
+function planetNote(dow){playLS([[0,[PNOTE[dow][1]],1]]);}
 document.addEventListener('click',e=>{const b=e.target.closest('.playn:not(.drone)');if(b)planetNote(+b.dataset.dow);});
 /* ---------- drone (after the Byzantine ison): the day's planet note and the octave below, hummed, in a church echo, swelling six times a minute; stops after five minutes ---------- */
 let droneJ=-1,droneLive=null,droneRv=null,droneRaf=0;
