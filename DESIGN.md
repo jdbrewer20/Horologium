@@ -224,3 +224,7 @@ A link to another page says what you will do there, starting with a verb, and na
 ### Study page
 
 The intro defines the art and says why it matters in one paragraph, then a muted line on when it comes round. A "More" drop-down follows ("Music and Mars"), then the week's lesson. There is no jump link to the lesson, because it starts on the first screen or just below.
+
+### The 7 days and their gods
+
+One line of intro, then the seven days as a list of "More" drop-downs: the planet symbol in that day's colour, the day, and its Roman and English gods ("Mars · Tīw"). Today's day is open when the page opens, and "About Tuesday's gods" opens the page with that day expanded. The history and the general "How sure we are" sit at the end as two more drop-downs, 48px below the list. Stacked drop-downs share a single hairline between them.

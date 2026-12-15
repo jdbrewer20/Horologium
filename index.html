@@ -792,10 +792,10 @@ button.linkb{background:none;border:0;padding:0;min-height:44px;font:inherit;fon
 .sure{display:flex;flex-direction:column;gap:var(--s-2);padding:var(--s-5);border-radius:12px;background:var(--chip)}
 .sure p{margin:0;line-height:1.6}
 .sure .sm{font-size:13px;color:var(--muted)}
-#godsBody{display:flex;flex-direction:column;gap:var(--s-7);margin-top:var(--s-5)}
-.dgod{display:flex;flex-direction:column;gap:var(--s-3);scroll-margin-top:16px}
-.dgod h3{display:flex;align-items:center;gap:var(--s-3);margin:0;font:400 23px/1.2 var(--f-display)}
-.dgod h3 small{display:block;font:400 14px var(--f-body);color:var(--muted);margin-top:2px}
+#godsBody{display:block}
+
+
+
 .gb{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--gc2);color:#111A2E;font-size:20px}
 .goe{margin:0;color:var(--muted);font-size:14.5px}
 .gdl{margin:0;display:flex;flex-direction:column}
@@ -803,7 +803,7 @@ button.linkb{background:none;border:0;padding:0;min-height:44px;font:inherit;fon
 .gdl dt{font-size:13px;color:var(--muted)}
 .gdl dd{margin:0;line-height:1.6}
 .gdl dd+dd{margin-top:var(--s-2)}
-.dgod h3:focus{outline:none}
+
 a.inl{color:inherit;text-decoration:underline;text-underline-offset:3px}
 .para{display:block}
 .para+.para{margin-top:var(--s-3)}
@@ -850,6 +850,13 @@ a.inl{color:inherit;text-decoration:underline;text-underline-offset:3px}
 .more-ch{flex:none;width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;transition:transform .3s ease}
 .more[open] .more-ch{transform:rotate(180deg)}
 .more-b{padding:var(--s-1) 0 var(--s-6) 46px}.more-b .lede{margin:0}
+.gods,.gextra{color:var(--ink)}.gods{margin-top:var(--s-6)}.gods .more+.more,.gextra .more+.more{border-top:0}
+.gods .more{scroll-margin-top:16px}.gods .more-sym{color:var(--gc1);font-size:30px}
+:root[data-theme="dark"] .gods .more-sym{color:var(--gc2)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .gods .more-sym{color:var(--gc2)}}
+.gods .goe{margin:0 0 var(--s-3)}
+.gods summary:focus{outline:none}.gods summary:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.gextra{margin-top:var(--s-7)}.more-b.nosym{padding-left:0}.more-b.nosym p{margin:0 0 var(--s-3)}.more-b.nosym p:last-child{margin:0}
 .more-src{margin:var(--s-2) 0 0;font-size:14px;color:var(--muted)}.more-b .xlink{margin-top:var(--s-3)}
 @media (prefers-reduced-motion:reduce){.more-ch{transition:none}}
 @keyframes vin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
@@ -1162,14 +1169,15 @@ a.inl{color:inherit;text-decoration:underline;text-underline-offset:3px}
         <section id="sDays" aria-labelledby="dysHead" hidden>
           <h2 id="dysHead">The 7 days and their gods</h2>
           <p class="lede">The days of the week are named after the seven planets the ancients could see. Each planet was a god.</p>
-          <p>The Romans named their days this way by AD 60, when someone at Pompeii scratched “the day of the Sun” beside a date on a wall.</p>
+          <div id="godsBody" class="gods"></div>
+          <div class="gextra">
+            <details class="more"><summary><span class="more-t"><b>How the days got their names</b><span>Rome, Pompeii and the Germanic gods</span></span><svg class="more-ch" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 7.5l5 5 5-5"/></svg></summary><div class="more-b nosym"><p>The Romans named their days this way by AD 60, when someone at Pompeii scratched “the day of the Sun” beside a date on a wall.</p>
           <p>When Germanic peoples took up the Roman week, they swapped most of the Roman gods for their own, choosing the god who did the same job. Historians call this <i>interpretatio germanica</i>.</p>
-          <p>English kept Saturn. It named the other days after Anglo-Saxon gods, and after the sun and moon themselves.</p>
-          <div class="sure"><p class="sm">How sure we are</p>
-            <p>The Anglo-Saxons left almost nothing written about their gods before they became Christian.</p>
+          <p>English kept Saturn. It named the other days after Anglo-Saxon gods, and after the sun and moon themselves.</p></div></details>
+            <details class="more"><summary><span class="more-t"><b>How sure we are</b><span>What is recorded, and what is not</span></span><svg class="more-ch" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 7.5l5 5 5-5"/></svg></summary><div class="more-b nosym"><p>The Anglo-Saxons left almost nothing written about their gods before they became Christian.</p>
             <p>What we know comes from day names, place names, a few Christian writers, and Norse myths written down in Iceland in the 13th century, long after England had converted.</p>
-            <p>So most of the stories here are Norse, and we can’t know how far the Anglo-Saxons shared them. Each day says what is recorded and what is uncertain.</p></div>
-          <div id="godsBody"></div>
+            <p>So most of the stories here are Norse, and we can’t know how far the Anglo-Saxons shared them. Each day says what is recorded and what is uncertain.</p></div></details>
+          </div>
         </section>
         <section id="sSources" aria-labelledby="srcHead" hidden>
           <h2 id="srcHead">Sources</h2>
@@ -2182,11 +2190,11 @@ const GODS={
 let godsBuilt=false;
 function buildGods(){if(godsBuilt)return;godsBuilt=true;
   $('godsBody').innerHTML=[1,2,3,4,5,6,0].map(d=>{const g=GODS[d],v=VP[byDow(d)],c=DAYCOL[d];
-    return `<article class="dgod" id="god-${d}" aria-labelledby="godh-${d}" style="--gc1:${c[0]};--gc2:${c[1]}"><h3 id="godh-${d}"><span class="gb" aria-hidden="true">${sy(v.sym)}</span><span>${g.day}<small>${g.pl[0].toUpperCase()+g.pl.slice(1)}</small></span></h3>
+    return `<details class="more dgod" id="god-${d}" style="--gc1:${c[0]};--gc2:${c[1]}"${d===wd(today)?' open':''}><summary id="godh-${d}"><span class="more-sym" aria-hidden="true">${sy(v.sym)}</span><span class="more-t"><b>${g.day}</b><span>${g.ro}${g.as?' · '+g.as:''}</span></span><svg class="more-ch" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 7.5l5 5 5-5"/></svg></summary><div class="more-b">
       <p class="goe">From Old English <i>${g.oe}</i>, “${g.mean}”</p>
-      <dl class="gdl">${g.rows.map(r=>`<div><dt>${r[0]}</dt>${r.slice(1).map(x=>`<dd>${x}</dd>`).join('')}</div>`).join('')}</dl></article>`;}).join('');}
+      <dl class="gdl">${g.rows.map(r=>`<div><dt>${r[0]}</dt>${r.slice(1).map(x=>`<dd>${x}</dd>`).join('')}</div>`).join('')}</dl></div></details>`;}).join('');}
 function openGod(d){buildGods();const dd=$('dayDlg');if(!dd.hidden&&dd._close)dd._close(true);if(window.__openSheet)window.__openSheet('sDays');
-  if(d!==''&&d!=null){setTimeout(()=>{const el=$('god-'+d);if(el){el.scrollIntoView({block:'start',behavior:RM()?'auto':'smooth'});const h=$('godh-'+d);h.setAttribute('tabindex','-1');h.focus({preventScroll:true});}},RM()?0:450);}}
+  if(d!==''&&d!=null){const el0=$('god-'+d);if(el0)el0.open=true;setTimeout(()=>{const el=$('god-'+d);if(el){el.scrollIntoView({block:'start',behavior:RM()?'auto':'smooth'});const h=$('godh-'+d);h.setAttribute('tabindex','-1');h.focus({preventScroll:true});}},RM()?0:450);}}
 document.addEventListener('click',e=>{const a=e.target.closest('[data-god]');if(!a)return;e.preventDefault();openGod(a.dataset.god);});
 
 /* ---------- use the phone's location ---------- */
