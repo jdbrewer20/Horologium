@@ -109,7 +109,7 @@ Spacing uses one 4px-based scale.
 | **Opening line** | One plain sentence under the header | To say in one breath what the page is about | Don't repeat the subtitle |
 | **Section** | `h2`, optional lede in `--muted`, then content | Every block of a page | Don't add a section with one line in it. Join it to its neighbour. |
 | **Card** (`panel`, `scard`) | `--surface`, 1px `--line` border, 16px radius, 20px padding | To group several parts that belong together, such as a lesson, thinker or reading list | Never for a single paragraph or link. Never nest a card in a card. |
-| **Rhythm card** (`beat`) | A numbered card with time, title and content | Only "The day's rhythm" | — |
+| **Rhythm card** (`beat`) | A numbered card with time, title and content. The current card has a day-colour border and a "Now" chip beside its title, on today only | Only "The day's rhythm" | — |
 | **Row list** (`counsel`, `ssf`, `offices`, `mlist`, `dcl`, `srcl`) | Label on the left, content on the right, hairlines between | Facts that share a shape: glance, Say aloud / Picture / Feel, hours, month events, correspondences, sources | Not for prose, and not for fewer than three rows |
 | **Quote** (`qc`, `aquote`) | `--bg` fill, 12px radius, body-size text, caption below | Every quote and prayer, except the two carousels | Don't italicise. Don't put a quote in a quote. |
 | **Example box** (`sex`) | The same as a quote, with a small label | Examples and "Check yourself" in a lesson | — |
@@ -122,12 +122,13 @@ Spacing uses one 4px-based scale.
 | **Moon badge** (`mbadge`) | The moon in its current phase, 44px, drawn with the same shapes as the Sky page moon | The Sky page header, where the other main pages have a badge | Not in body text |
 | **More drop-down** (`more`) | A row between two hairlines: a symbol in the day colour (no circle, so it never competes with the page badge), a bold title and a muted subtitle saying what is inside, and a chevron. Opens in place; the text lines up under the title | Optional extras that support the page without being the main task, such as Dante's pairing of the art and its planet on Study. Shared by all arts and lessons | Not for anything people must read to do the task. 48px above and below when it stands between sections |
 | **Disclosure** (`details`) | A row with a chevron | FAQs, prayers under each hour, "Show answer" | Not for anything people need first |
-| **Chip** | A small rounded label, such as "Now" | Live state only | Not for categories or tags |
+| **Chip** | A small rounded label, such as "Now" | Live state only: the current hour of prayer and the current rhythm card | Not for categories or tags |
+| **Play button** (`playn`) | A pill with a triangle and "Play", 44px tall; pressed state is filled ink | The day's note in the day window | Never plays by itself |
+| **Drone** (`drone`, `drst`, `drbar`) | A Play-style button reading Drone, then Stop; beside it "Breathe in" / "Breathe out"; under it a bar in the day colour that grows and shrinks with the swell | Under each prayer in the hours of prayer | One drone at a time |
 | **Day window** | A dialog for one day: virtue, art, correspondences (metal, element, season, old date), feasts, sky | Tapping a star, a calendar day, or "More about today" on Home | — |
 | **Introduction** | A dialog shown once, on the first visit: what it is, morning–day–evening, location, "not astrology", then Begin | First visit only, and from About | Never more than one screen. Location is offered, never required. |
 | **Location button** | A pill with a crosshair icon: "Use my location" | In the introduction and the Settings place panel, beside "Choose a place" | Never ask for location without saying why and that it stays on the phone |
-| **Copy button** | A pill with an icon and the word Copy | Text people will want to carry with them: today's intention | Not on body text in general |
-| **Status message** (`toast`) | A short message above the tab bar that a screen reader announces, then fades | To confirm an action that changes nothing on screen, such as "Intention copied" | Never for errors that need action, and never instead of changing a button's label |
+| **Status message** (`toast`) | A short message above the tab bar that a screen reader announces, then fades | To confirm an action that changes nothing on screen, such as "This browser can’t play sound." | Never for errors that need action, and never instead of changing a button's label |
 | **Listen box** (`listen`) | A bordered box labelled Listen, with rows of a label and a Play button | Music lessons, where hearing the idea makes it clear | Never plays by itself |
 | **Monochord** (`mono`) | One string with a stop for each chosen length; length buttons in one fixed row that toggle on and off (corner tick, day-colour border; nothing moves when selected); a full-width dark Together button that plays the chosen lengths as a chord; a caption saying the length and ratio | Lessons about ratios of a string: the octave, the fifth and the fourth | Keep to the fractions the lesson teaches |
 | **Reference entry** (`dgod`) | A badge in the day colour, the name, then labelled rows (`gdl`): each label above its text | The 7 days and their gods, and any page that compares the same facts across the seven days | Every entry ends with "How sure we are" when its facts rest on thin or late sources |
@@ -184,7 +185,7 @@ Spacing uses one 4px-based scale.
 - **Say the cadence.** Where content changes on different schedules on one page, say so once near the top, such as "The lesson and the thinker change each week."
 - **The current hour comes first.** The prayer for the current hour is open, and the rest are folded. If someone closes it, it stays closed for that hour.
 - **Every quote has a source,** and every source is listed on the Sources page with its date and translation. When you add a quote, add its source to the list in `buildSources`.
-- **Instructions are literal.** On Character and in the day window, say exactly what to do and when. Keep images and myth for the parts meant for reflection, never for the step itself.
+- **Instructions are literal.** On Practice and in the day window, say exactly what to do and when. Keep images and myth for the parts meant for reflection, never for the step itself.
 
 ## Hosting files
 
@@ -247,7 +248,7 @@ Built like the gods page: one line of intro, seven "More" drop-downs, then the b
 
 ### Sources
 
-A search box, then one "More" drop-down per part of the app where works are used (Prayer and scripture, The days and their gods, Character), then a "Study" label with one per art. Each group lists authors A–Z, once each, with their works beneath; a muted line gives the translation ("Our translation" or the translator) and marks "Further reading" or "Further listening". Every work is tagged in the data with where the app uses it, so a work can appear in more than one group. Search matches author or title, ignores accents, and labels each result with where it is used.
+A search box, then one "More" drop-down per part of the app where works are used (Prayer and scripture, The days and their gods, Practice, About), then one per art, in week order (Grammar, Music, Logic, Geometry, Rhetoric, Astronomy, Arithmetic), with no heading above them. Each group lists authors A–Z, once each, with their works beneath; a muted line gives the translation ("Our translation" or the translator) and marks "Further reading" or "Further listening". Every work is tagged in the data with where the app uses it, so a work can appear in more than one group. Search matches author or title, ignores accents, and labels each result with where it is used.
 
 ### Launch features
 
@@ -264,4 +265,35 @@ Two settings at the top of the launch block in `index.html` switch features on: 
 - Legendary attributions say so ("attributed to Hermes Trismegistus").
 - About lists which correspondences are historical and which are the app's own.
 - Perennialism is named as a way of reading the traditions, not presented as their shared view.
-- The app does not quote Traditionalist authors such as René Guénon or Julius Evola, and marketing copy never uses "Tradition" with a capital T.
+- Guénon and Jung appear in the About timeline as part of the history of these ideas, with Sedgwick in Further reading. The app does not quote Traditionalist authors such as Guénon or Julius Evola, and marketing copy never uses "Tradition" with a capital T.
+- Claims about sound stay historical: no frequency is said to heal, calm or focus. The drone invites breathing with it; it does not promise an effect.
+- A non-Christian prayer says how a Christian reader of the time used it, after its meaning ("Ficino, a Catholic priest, read hymns like this as songs to the planet’s qualities, not as worship.").
+- The app is "a pocket companion to Western esotericism" (About and link previews). The loading screen reads "Old wisdom for each new day."
+
+### Names
+
+The second tab is **Practice** (the noun; links use the verb, "Practise Patience today"). It pairs with **Study**: practise a virtue, study an art.
+
+### Prayers
+
+Seven hours, after St Benedict's Rule, timed by the sun. Six are fixed and Christian: Lauds the Lord's Prayer, Terce Psalm 70:1, Sext the Jesus Prayer, None Psalm 46:10, Compline Psalm 4:8, Vespers "Lighten our darkness".
+
+- **Prime changes with the day** (`PRIME`), chosen to fit the planet and the virtue: Boethius (Sunday, Friday), the Orphic hymns to the Moon and to Mars (Taylor, 1792), the Hermetic prayer of thanksgiving (Mead, 1906), Cleanthes (Blakeney, 1921), Psalm 90:12 (Saturday). Long verse lines are joined with " / "; short lines keep their breaks.
+- **Vespers follows the season** (`prOf`): the Advent collect through Advent, the O Antiphons from 17 to 23 December (our translation), the Ash Wednesday collect through Lent and Holy Week.
+- **Settings › Prayers:** Mixed (default) or Christian. Christian swaps Monday to Thursday's Prime for a King James verse on the same virtue (`PR_CHR`).
+- Every text is public domain, taken from the original edition's wording, and listed in Sources.
+
+### Sound
+
+- **The day's note:** each planet's string on Nicomachus's seven-string lyre (around AD 100), Saturn lowest: Saturn E, Jupiter F, Mars G, the Sun A, Venus B♭, Mercury C, the Moon D, in Pythagorean ratios (`PNOTE`). Played from the Note row in the day window, through the same player and recorded lyre as the lessons. The home star is silent.
+- **Volume:** every lyre sound plays at half level (`playLS` output gain 0.5).
+- **The drone:** after the Byzantine ison, the day's note and the octave below, hummed (pure tones in slightly detuned threes), in a generated church echo, through a limiter. It fades in over 3 seconds, swells six times a minute (5 seconds in, 5 out), and stops after 5 minutes, when its prayer is closed or when the app is hidden, fading over 2.5 seconds.
+- **On iPhone:** nothing plays before a tap; the app asks to be treated as media playback.
+
+### Settings
+
+Location, Appearance (Automatic, Light, Dark) and Prayers (Mixed, Christian). Each two- or three-way choice is a segmented control with one hint line that leads with the action.
+
+### Lesson rotation
+
+Lessons and thinkers take turns week by week through `rot()`. Up to the anchor week (15 December 2026) the old rule holds. From then on each week takes the next item in its list, so a lesson added later appears at the end of the cycle in progress and nothing already scheduled moves. To add a lesson: append it to its art's list and add its title to `ADDED` with the first date it may appear. "The planets and the modes" first appears on Tuesday 19 January 2027.
