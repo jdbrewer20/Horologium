@@ -1,5 +1,5 @@
 <!doctype html><html><head><meta charset=utf8><link rel="manifest" href="manifest.webmanifest"><link rel="icon" type="image/png" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="theme-color" content="#EDF0F4" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#0C111C" media="(prefers-color-scheme: dark)"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Horologium"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
-<title>Horologium</title>
+<title>Horologium</title><meta name="description" content="A daily practice timed to the sky: a virtue, a liberal art and a prayer for each day, from the Western tradition."><meta property="og:type" content="website"><meta property="og:site_name" content="Horologium"><meta property="og:title" content="The Horologium"><meta property="og:description" content="A daily practice timed to the sky: a virtue, a liberal art and a prayer for each day, from the Western tradition."><meta property="og:url" content="https://jdbrewer20.github.io/Horologium/"><meta property="og:image" content="https://jdbrewer20.github.io/Horologium/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="The seven planets on a circle, joined by the star of the week, with the name Horologium"><meta name="twitter:card" content="summary_large_image">
 <meta name="claude:search" content="Horologium, a book of hours: a daily almanac and practice companion for any location, in three views. Today reads the day: the day's planet, god and virtue on a seven-pointed planetary star, the current planetary hour, light, moon phase and season, with a morning intention, practice and evening reflection. Sky shows daylight, the year wheel, the sun's path, the moon and a night-sky map. Calendar shows the month's feasts and moons, with short notes on the tradition behind the app.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>
@@ -866,6 +866,20 @@ details :is(p,dl,ul,ol)+:is(p,dl,ul,ol):not(.more-src):not(.ssrc){margin-top:var
 .se b{display:block;font-weight:600}.sw{display:block;margin-top:var(--s-1);line-height:1.5}.sm2{display:block;font-size:13px;color:var(--muted)}
 .sarea{margin-top:2px}
 #srcBody .gods{margin-top:var(--s-6)}#srcBody .slab+.gods{margin-top:0}#srcBody .slab{margin:var(--s-7) 0 var(--s-2)}#srcBody #srcCount{margin:var(--s-6) 0 var(--s-3)}
+.fb{display:flex;flex-direction:column;gap:var(--s-2);margin-top:var(--s-3)}
+.fb label{font-weight:600}
+.fb textarea{width:100%;box-sizing:border-box;min-height:120px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);font:400 16px/1.5 var(--f-body);resize:vertical}
+.fb textarea:focus{outline:2px solid var(--ink);outline-offset:1px}
+.fbmeta,.fbnote{margin:0;font-size:13px;color:var(--muted)}
+.fbhp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.fbbtn{align-self:flex-start;min-height:44px;padding:0 22px;border:0;border-radius:999px;background:var(--ink);color:var(--bg);font:600 15px var(--f-body);cursor:pointer;margin-top:var(--s-2)}
+.fbbtn[disabled]{opacity:.5;cursor:default}
+.fbstat{margin:0;font-size:15px}.fbstat:empty{display:none}
+.a2hs{position:fixed;left:12px;right:12px;bottom:calc(76px + env(safe-area-inset-bottom,0px));z-index:6;max-width:520px;margin:0 auto;padding:var(--s-5) var(--s-6);border:1px solid var(--line);border-radius:16px;background:var(--surface);box-shadow:0 8px 30px rgba(0,0,0,.18)}
+.a2hs h2{margin:0 40px 6px 0;font:400 20px/1.25 var(--f-display)}.a2hs p{margin:0 0 6px;line-height:1.5}
+.a2hs .a2x{position:absolute;top:10px;right:10px;width:44px;height:44px;border:0;background:none;color:var(--ink);cursor:pointer;border-radius:50%}
+.a2hs .a2x svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8}
+.a2hs .fbbtn{margin-top:var(--s-3)}
 .more-src{margin:var(--s-2) 0 0;font-size:14px;color:var(--muted)}.more-b .xlink{margin-top:var(--s-3)}
 @media (prefers-reduced-motion:reduce){.more-ch{transition:none}}
 @keyframes vin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
@@ -1016,6 +1030,15 @@ details :is(p,dl,ul,ol)+:is(p,dl,ul,ol):not(.more-src):not(.ssrc){margin-top:var
   <h3 class="ah">How to practise</h3>
     <p><b>Let the mind step aside.</b> Use your thinking mind to spot what is lacking, then let it get out of the way. If a practice feels silly, that feeling is usually fear of the change itself. Do it anyway, and mean it.</p>
     <p>On Sunday, read down the week in balance and carry whichever line stings into the next week.</p>
+  <div id="fbSec" hidden><h3 class="ah" id="fbHead">Help shape the Horologium</h3>
+    <p>The Horologium is new, and I’d like to know how you use it. Tell me what works, what’s confusing and what’s missing.</p>
+    <form id="fbForm" class="fb" novalidate aria-labelledby="fbHead"><label for="fbMsg">Your message</label>
+      <textarea id="fbMsg" name="message" rows="5" maxlength="1000" aria-describedby="fbLeft fbNote" required></textarea>
+      <p class="fbmeta"><span id="fbLeft" aria-live="polite">1,000 characters left</span></p>
+      <input type="checkbox" name="botcheck" class="fbhp" tabindex="-1" aria-hidden="true" autocomplete="off">
+      <p class="fbnote" id="fbNote">Your message is sent by email. Don’t include anything private.</p>
+      <button type="submit" class="fbbtn">Send</button>
+      <p class="fbstat" id="fbStat" role="status" aria-live="polite"></p></form></div>
 </section>
 </div>
 
@@ -1166,7 +1189,7 @@ details :is(p,dl,ul,ol)+:is(p,dl,ul,ol):not(.more-src):not(.ssrc){margin-top:var
           <h2 id="lgHead">Legal and privacy</h2>
           <p class="lede">Last updated 15 December 2026.</p>
           <div class="faq">
-            <details class="about"><summary>Your privacy</summary><p>The Horologium collects no personal data. There are no accounts, analytics, adverts or trackers.</p><p>Everything is worked out on your device. Your chosen place and settings are stored only in this browser.</p></details>
+            <details class="about"><summary>Your privacy</summary><p data-cfg="nocount">The Horologium collects no personal data. There are no accounts, analytics, adverts or trackers.</p><p data-cfg="count" hidden>The Horologium collects no personal data. There are no accounts, adverts or trackers.</p><p data-cfg="count" hidden><b>What we count.</b> The Horologium counts visits without cookies: which pages are opened, the kind of device and the country. It can’t tell who you are or follow you to other sites. The counting is done by GoatCounter, a service built for privacy.</p><p data-cfg="feedback" hidden><b>Sending feedback.</b> If you use the form in About, your message is sent by email to the app’s maker through Web3Forms. Nothing else about you is sent with it.</p><p>Everything is worked out on your device. Your chosen place and settings are stored only in this browser.</p></details>
             <details class="about"><summary>What is stored on your device</summary><p>The app uses your browser’s local storage, not cookies, to remember your chosen place and recent places, your appearance setting, whether you’ve seen the introduction, and whether the opening screen has already played this session.</p><p>Your browser also keeps a copy of the app itself, so it opens without a connection. Nothing in that copy is about you.</p><p>These are needed for the features you use, so no consent banner is required. To remove them, clear this site’s data in your browser settings.</p></details>
             <details class="about"><summary>Looking up a place</summary><p>Places in the built-in list are found on your device. On the website, you can only choose from that list.</p><p>If you choose Use my location, your phone shares its position with the app once, and only after you allow it. The app rounds it to about a kilometre, works out the nearest town, and saves it on your device like a chosen place. It is never sent anywhere. To stop, choose another place, or turn off location access for this site in your browser.</p><p>If you use the Horologium inside Claude and search for a place that isn’t listed, the name you type is sent to Claude, Anthropic’s AI service, to find its coordinates and time zone. Nothing else is sent, and Anthropic’s privacy policy covers that request.</p><p>The app never uses your device’s GPS.</p></details>
             <details class="about"><summary>Accuracy</summary><p>Sun and moon times are accurate to a minute or two, and planet and star positions to about a degree. Feast days follow traditional dates; local customs vary.</p><p>The Horologium is a practice companion, not religious instruction or professional advice.</p></details>
@@ -2268,6 +2291,37 @@ function buildSources(){if(srcBuilt)return;srcBuilt=true;
 }
 
 /* ---------- home screen and offline ---------- */
+/* ---------- launch settings: fill in to switch features on ---------- */
+const CFG={feedbackKey:'57b31fcb-7fc5-4941-a4d3-4314af19ae1b',countCode:'jbrewer20'};/* feedbackKey: Web3Forms access key. countCode: GoatCounter site code, the part before .goatcounter.com */
+const PUBLIC=location.protocol==='https:'&&!/claude(usercontent)?\.(ai|com)$/.test(location.hostname);
+document.querySelectorAll('[data-cfg]').forEach(el=>{const k=el.dataset.cfg,on=k==='count'?!!(PUBLIC&&CFG.countCode):k==='nocount'?!(PUBLIC&&CFG.countCode):!!(PUBLIC&&CFG.feedbackKey);el.hidden=!on;});
+/* visit count: one cookieless request per page view, nothing about the person */
+function countView(){if(!PUBLIC||!CFG.countCode)return;try{const v=location.hash.slice(1)||'home',i=new Image();i.src=`https://${CFG.countCode}.goatcounter.com/count?p=${encodeURIComponent('/'+v)}&t=${encodeURIComponent(v)}&r=${encodeURIComponent(document.referrer)}&s=${screen.width}&rnd=${Math.random().toString(36).slice(2)}`;}catch(e){}}
+countView();addEventListener('hashchange',countView);
+/* feedback form, sent by email through Web3Forms */
+if(PUBLIC&&CFG.feedbackKey){$('fbSec').hidden=false;
+  const msg=$('fbMsg'),left=$('fbLeft'),stat=$('fbStat'),btn=$('fbForm').querySelector('button');
+  const upd=()=>{const n=1000-msg.value.length;left.textContent=`${n.toLocaleString('en-GB')} ${n===1?'character':'characters'} left`;};msg.addEventListener('input',upd);upd();
+  $('fbForm').addEventListener('submit',async e=>{e.preventDefault();const t=msg.value.trim();
+    if(!t){stat.textContent='Write a message first.';msg.focus();return;}
+    btn.disabled=true;stat.textContent='Sending…';
+    try{const r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({access_key:CFG.feedbackKey,subject:'Horologium feedback',from_name:'Horologium',message:t,botcheck:$('fbForm').botcheck.checked})});
+      const j=await r.json().catch(()=>({}));if(!r.ok||j.success===false)throw 0;
+      msg.value='';upd();stat.textContent='Thank you. Your message has been sent.';}
+    catch(err){stat.textContent='Your message didn’t send. Check your connection and try again.';}
+    btn.disabled=false;});}
+/* add to Home Screen: shown once, on the second visit, only in the browser */
+(()=>{if(!PUBLIC)return;const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone;if(standalone)return;
+  let n=0;try{n=+(localStorage.getItem('horo:visits')||0)+1;localStorage.setItem('horo:visits',n);if(localStorage.getItem('horo:a2hs'))return;}catch(e){return;}
+  const ios=/iPhone|iPad|iPod/.test(navigator.userAgent)&&!/CriOS|FxiOS/.test(navigator.userAgent);let deferred=null;
+  const show=()=>{if(n<2||document.querySelector('.a2hs'))return;const d=document.createElement('section');d.className='a2hs';d.setAttribute('aria-labelledby','a2hsH');
+    d.innerHTML=`<h2 id="a2hsH">Keep the Horologium on your phone</h2><p>Added to your Home Screen, it opens full screen and works without a connection.</p>${deferred?'<button type="button" class="fbbtn" data-a="install">Install</button>':'<p>On iPhone: tap Share, then Add to Home Screen.</p>'}<button type="button" class="a2x" aria-label="Close"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15"/></svg></button>`;
+    const done=()=>{try{localStorage.setItem('horo:a2hs','1');}catch(e){}d.remove();};
+    d.querySelector('.a2x').onclick=done;const ib=d.querySelector('[data-a="install"]');if(ib)ib.onclick=async()=>{deferred.prompt();try{await deferred.userChoice;}catch(e){}done();};
+    document.body.appendChild(d);};
+  addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;show();});
+  if(ios)setTimeout(show,4000);})();
+
 try{if('serviceWorker' in navigator&&location.protocol==='https:'&&!/claude(usercontent)?\.(ai|com)$/.test(location.hostname))navigator.serviceWorker.register('sw.js').catch(()=>{});}catch(e){}
 
 $('counsel').addEventListener('click',e=>{const a=e.target.closest('a[data-today]');if(!a)return;e.preventDefault();openDay({...today},a);});
