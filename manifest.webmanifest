@@ -1,14 +1,32 @@
 {
   "name": "Horologium",
   "short_name": "Horologium",
-  "description": "A daily practice of virtue, the liberal arts and the sky.",
+  "description": "A daily practice timed to the sky: a virtue, a liberal art and a prayer for each day, from the Western tradition.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "background_color": "#111A2E",
   "theme_color": "#111A2E",
   "icons": [
-    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
-    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ],
+  "id": "./",
+  "lang": "en-GB",
+  "dir": "ltr",
+  "categories": [
+    "lifestyle",
+    "education",
+    "books"
   ]
 }

@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://jdbrewer20.github.io/Horologium/sitemap.xml
