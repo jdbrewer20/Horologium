@@ -18,7 +18,7 @@ There are three typefaces, each with one job. All are embedded in the app, so it
 |---|---|---|
 | Display | EB Garamond, Medium cut (Georgia fallback) | Page titles, section headings, card titles, virtue and art names, quotes in the two "Words" carousels |
 | Body | Atkinson Hyperlegible Next (system sans fallback) | Everything people read: paragraphs, lists, labels, buttons, links |
-| Data | JetBrains Mono (system mono fallback) | Times, numbers and measurements in tables, such as 07:58, 24° or 7h 53m |
+| Data | Atkinson Hyperlegible Next with fixed-width figures (`tabular-nums`) | Times, numbers and measurements in tables, such as 07:58, 24° or 7h 53m. Labels above them are sentence case in the muted colour, never spaced capitals |
 
 ### Sizes
 
