@@ -1,7 +1,7 @@
 /* Horologium offline worker. Keeps a copy of the app so it opens without a connection.
    Shows the saved copy at once, then fetches any update for next time.
    Change VERSION when you upload a new index.html to clear old copies. */
-const VERSION = 'horologium-2026-12-16-a5';
+const VERSION = 'horologium-2026-12-16-a6';
 const FILES = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './apple-touch-icon.png'];
 
 self.addEventListener('install', e => {

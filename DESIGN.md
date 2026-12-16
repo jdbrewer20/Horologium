@@ -308,7 +308,7 @@ The first section of About. Weber's "disenchantment of the world" (1917) is name
 
 ### Lesson examples and Check yourself
 
-The example itself, or the argument being judged, sits under a 2px rule on its left (`sex` first paragraph, `sarg`). Commentary follows as plain text. A question comes first and the passage after it, never run together, and passages that are not real quotations take no speech marks. Data: an example or a question may be a string or [main, second].
+The example itself, or the argument being judged, sits under a 2px rule on its left (`sex` first paragraph, `sarg`). Commentary follows as plain text. A question comes first and the passage after it, never run together, and passages that are not real quotations take no speech marks. Data: an example or a question may be a string or [main, second]. An example of `null` hides the Example box, for a lesson whose diagram is its worked example.
 
 ## Next work (for a fresh session)
 
@@ -326,7 +326,7 @@ The example itself, or the argument being judged, sits under a 2px rule on its l
 | Grammar | The exact word | A scale from "very big" to "vast", the weak word struck through |
 | Grammar | Punctuation as breath | A sentence over a line marking short and long pauses |
 | Logic | Deduction and induction | Two arrows: general to particular, particular to general |
-| Logic | Valid is not the same as true | A 2×2 grid: valid or not, against true or false premises |
+| Logic | Valid is not the same as true | Done: the argument set out with numbered premises, the two checks, and the rule in the day colour. It replaces the Example box (example `null`) |
 | Logic | The hidden premise | Three stacked lines, the missing premise dashed |
 | Logic | Correlation and cause | Hot weather with arrows to ice cream and to drownings |
 | Logic | Necessary and sufficient | Nested circles |
