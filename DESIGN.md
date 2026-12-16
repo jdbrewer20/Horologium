@@ -297,3 +297,68 @@ Location, Appearance (Automatic, Light, Dark) and Prayers (Mixed, Christian). Ea
 ### Lesson rotation
 
 Lessons and thinkers take turns week by week through `rot()`. Up to the anchor week (15 December 2026) the old rule holds. From then on each week takes the next item in its list, so a lesson added later appears at the end of the cycle in progress and nothing already scheduled moves. To add a lesson: append it to its art's list and add its title to `ADDED` with the first date it may appear. "The planets and the modes" first appears on Tuesday 19 January 2027.
+
+### Planetary hours
+
+The section names the old scheme and the order of the planets once, in its intro, as an attributed belief. Then: a Now card (plain surface, "A moment to practise [virtue]"), "Coming up" with the next three hours (time, symbol, planet · virtue), and one line saying when the day's own planet rules again. On another day there is no Now: one line lists the times of that day's planet. No grids of symbols and no legend.
+
+### Re-enchantment
+
+The first section of About. Weber's "disenchantment of the world" (1917) is named and attributed; the app is "a small daily practice of the opposite", by attention, not belief. Josephson-Storm and Taylor are in Further reading. Each day's "Through the day" card ends with one noticing line (`NOTICE`), a literal instruction pairing the planet's old associations with the virtue, under a hairline and with no label.
+
+### Lesson examples and Check yourself
+
+The example itself, or the argument being judged, sits under a 2px rule on its left (`sex` first paragraph, `sarg`). Commentary follows as plain text. A question comes first and the passage after it, never run together, and passages that are not real quotations take no speech marks. Data: an example or a question may be a string or [main, second].
+
+## Next work (for a fresh session)
+
+1. **Content into data files**: lessons, prayers, thinkers, quotes and readings, each with a fixed shape.
+2. **Content calendar generated from those files** (the Claude Sheet "Horologium content calendar" is a snapshot and is out of date for Music from 19 January 2027).
+3. **Rewrite three examples that are only commentary**: The five canons, Three kinds of music, The wandering pole.
+4. **One diagram for every lesson**, built one art per session, Grammar and Logic first. Same style as `LFIG`: small static SVG, day colour for what the text is about, an `aria-label` saying it in words, a one-line caption on how to read it. Where a diagram would add nothing, use a very simple figure.
+
+| Art | Lesson | Diagram |
+|---|---|---|
+| Grammar | The parts of speech | The sentence with each word's part of speech under it |
+| Grammar | Active and passive | The two sentences, arrows showing the doer moving |
+| Grammar | Word families | A word tree: spect- branching to respect, inspect, spectator |
+| Grammar | Main and subordinate clauses | Two boxes, one nested in the other |
+| Grammar | The exact word | A scale from "very big" to "vast", the weak word struck through |
+| Grammar | Punctuation as breath | A sentence over a line marking short and long pauses |
+| Logic | Deduction and induction | Two arrows: general to particular, particular to general |
+| Logic | Valid is not the same as true | A 2×2 grid: valid or not, against true or false premises |
+| Logic | The hidden premise | Three stacked lines, the missing premise dashed |
+| Logic | Correlation and cause | Hot weather with arrows to ice cream and to drownings |
+| Logic | Necessary and sufficient | Nested circles |
+| Logic | The principle of charity | Weak and strong versions of an argument side by side |
+| Rhetoric | Ethos, pathos, logos | A triangle |
+| Rhetoric | The five canons | Five numbered steps |
+| Rhetoric | The shape of a speech | Five numbered steps |
+| Rhetoric | The power of three | Three equal blocks |
+| Rhetoric | Three styles | A dial from plain to grand |
+| Rhetoric | Opposites side by side | Chiasmus drawn as an X (A B / B A) |
+| Arithmetic | Squares and odd numbers | Dot squares growing by L-shapes |
+| Arithmetic | The Fibonacci numbers | The spiral of squares |
+| Arithmetic | Prime numbers | A 1–30 grid with the primes marked |
+| Arithmetic | Perfect numbers | 6 drawn as its parts, 1 + 2 + 3 |
+| Arithmetic | Ratio and proportion | A bar split 2:3 |
+| Arithmetic | Zero and place value | Columns for thousands, hundreds, tens and units |
+| Geometry | Euclid’s first step | Two circles and the equilateral triangle |
+| Geometry | Pythagoras’s theorem | The 3-4-5 triangle with squares on its sides |
+| Geometry | Six round one | Six circles round a seventh |
+| Geometry | The five perfect solids | The five outlines |
+| Geometry | Measuring the Earth | Eratosthenes' sun rays and the angle |
+| Geometry | Pi | A circle with its diameter unrolled round it |
+| Music | The octave | The string and its half |
+| Music | The fifth and the fourth | Done |
+| Music | Three kinds of music | Nested circles: cosmos, body and soul, sound |
+| Music | Do, re, mi | A stave with ut, re, mi, fa, sol, la |
+| Music | Plainchant | A line of neumes |
+| Music | Rhythm and metre | Beat bars for three and two |
+| Music | The planets and the modes | Gaffurio's stacked string, Moon to Saturn |
+| Astronomy | The ecliptic | An arc across the sky with the Moon and planets on it |
+| Astronomy | The moon’s phases | A ring of phases round the Earth |
+| Astronomy | Retrograde motion | Mars's loop against the stars |
+| Astronomy | Solstices and equinoxes | Sunrise points along the horizon through the year |
+| Astronomy | The wandering pole | The circle of pole stars |
+| Astronomy | Light from the past | A timeline: Moon, Sun, Polaris |
