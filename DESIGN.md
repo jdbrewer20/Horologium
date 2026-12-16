@@ -110,7 +110,7 @@ Spacing uses one 4px-based scale.
 | **Section** | `h2`, optional lede in `--muted`, then content | Every block of a page | Don't add a section with one line in it. Join it to its neighbour. |
 | **Card** (`panel`, `scard`) | `--surface`, 1px `--line` border, 16px radius, 20px padding | To group several parts that belong together, such as a lesson, thinker or reading list | Never for a single paragraph or link. Never nest a card in a card. |
 | **Rhythm card** (`beat`) | A numbered card with time, title and content. The current card has a day-colour border and a "Now" chip beside its title, on today only | Only "The day's rhythm" | — |
-| **Row list** (`counsel`, `ssf`, `offices`, `mlist`, `dcl`, `srcl`) | Label on the left, content on the right, hairlines between | Facts that share a shape: glance, Say aloud / Picture / Feel, hours, month events, correspondences, sources | Not for prose, and not for fewer than three rows |
+| **Row list** (`counsel`, `ssf`, `offices`, `mlist`, `dcl`, `srcl`) | Label on the left, content on the right, hairlines between | Facts that share a shape: glance, Say aloud / Imagine / Feel, hours, month events, correspondences, sources | Not for prose, and not for fewer than three rows |
 | **Quote** (`qc`, `aquote`) | `--bg` fill, 12px radius, body-size text, caption below | Every quote and prayer, except the two carousels | Don't italicise. Don't put a quote in a quote. |
 | **Example box** (`sex`) | The same as a quote, with a small label | Examples and "Check yourself" in a lesson | — |
 | **Carousel** (`car`) | Five swipeable cards with previous and next buttons and a count | Only the two "Words" sections | Not for content people must see |
