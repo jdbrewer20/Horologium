@@ -315,7 +315,7 @@ The example itself, or the argument being judged, sits under a 2px rule on its l
 1. **Content into data files**: lessons, prayers, thinkers, quotes and readings, each with a fixed shape.
 2. **Content calendar generated from those files** (the Claude Sheet "Horologium content calendar" is a snapshot and is out of date for Music from 19 January 2027).
 3. **Rewrite three examples that are only commentary**: The five canons, Three kinds of music, The wandering pole.
-4. **One diagram for every lesson**, built one art per session, Grammar and Logic first. Same style as `LFIG`: small static SVG, day colour for what the text is about, an `aria-label` saying it in words, a one-line caption on how to read it. Where a diagram would add nothing, use a very simple figure.
+4. **One diagram for every lesson**, built one art per session, Grammar and Logic first. Same style as `LFIG` (geometry drawings use the `qg-` classes: muted lines, day-colour strokes and fills for what the text is about): small static SVG, day colour for what the text is about, an `aria-label` saying it in words, a one-line caption on how to read it. Where a diagram would add nothing, use a very simple figure.
 
 | Art | Lesson | Diagram |
 |---|---|---|
@@ -343,12 +343,12 @@ The example itself, or the argument being judged, sits under a 2px rule on its l
 | Arithmetic | Perfect numbers | 6 drawn as its parts, 1 + 2 + 3 |
 | Arithmetic | Ratio and proportion | A bar split 2:3 |
 | Arithmetic | Zero and place value | Columns for thousands, hundreds, tens and units |
-| Geometry | Euclid’s first step | Two circles and the equilateral triangle |
-| Geometry | Pythagoras’s theorem | The 3-4-5 triangle with squares on its sides |
-| Geometry | Six round one | Six circles round a seventh |
-| Geometry | The five perfect solids | The five outlines |
-| Geometry | Measuring the Earth | Eratosthenes' sun rays and the angle |
-| Geometry | Pi | A circle with its diameter unrolled round it |
+| Geometry | Euclid’s first step | Done: Two circles and the equilateral triangle |
+| Geometry | Pythagoras’s theorem | Done: The 3-4-5 triangle with squares on its sides |
+| Geometry | Six round one | Done: Six circles round a seventh |
+| Geometry | The five perfect solids | Done: The five outlines |
+| Geometry | Measuring the Earth | Done: Eratosthenes' sun rays and the angle |
+| Geometry | Pi | Done: A circle with its diameter unrolled round it |
 | Music | The octave | The string and its half |
 | Music | The fifth and the fourth | Done |
 | Music | Three kinds of music | Nested circles: cosmos, body and soul, sound |
