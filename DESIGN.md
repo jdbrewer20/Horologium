@@ -345,7 +345,7 @@ The example itself, or the argument being judged, sits under a 2px rule on its l
 | Arithmetic | Zero and place value | Columns for thousands, hundreds, tens and units |
 | Geometry | Euclid’s first step | Done: Two circles and the equilateral triangle |
 | Geometry | Pythagoras’s theorem | Done: The 3-4-5 triangle with squares on its sides |
-| Geometry | Six round one | Done: Six circles round a seventh |
+| Geometry | Six round one | Done: three panels (compass marks, six 60° triangles, six coins round a seventh). The lesson explains why six: 6 × 60° = 360° |
 | Geometry | The five perfect solids | Done: The five outlines |
 | Geometry | Measuring the Earth | Done: Eratosthenes' sun rays and the angle |
 | Geometry | Pi | Done: A circle with its diameter unrolled round it |
