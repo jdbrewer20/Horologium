@@ -362,3 +362,26 @@ The example itself, or the argument being judged, sits under a 2px rule on its l
 | Astronomy | Solstices and equinoxes | Sunrise points along the horizon through the year |
 | Astronomy | The wandering pole | The circle of pole stars |
 | Astronomy | Light from the past | A timeline: Moon, Sun, Polaris |
+
+## Lesson standard
+
+Every lesson, in every art, follows the same eight parts, in this order. The arc is: know it, see it, use it, live it, test it.
+
+1. **Opening line: what you'll know.** One or two plain sentences stating the idea as a claim, not a definition.
+2. **The idea: teach it.** Up to three short paragraphs, concrete first, then the name for it. One idea only. One sentence on who found it and when.
+3. **Worked example: see it.** A diagram (`LFIG`), or an Example box until the diagram exists, never both. A case the reader can follow step by step, not a fact reported. One short caption saying how to read it.
+4. **In daily life: use it.** One paragraph applying the real knowledge, not an analogy, to something the reader meets: a decision, a habit or something they'll notice. Test: is it true, and could it only follow this lesson? If it could follow any lesson, cut it.
+5. **With [the day's virtue]: live it.** One or two sentences resting on something specific to this idea. Where the art and the virtue meet only through their shared planet, the link draws on how the art works, not on symbolism. If there's no honest link, one plain sentence, never a forced one.
+6. **Try it: do it today.** One small action using the knowledge. It must differ from part 4: part 4 explains, Try it is something you do.
+7. **Check yourself: test it.** One question on the idea in part 2; the answer, hidden until tapped, explains why. A question comes first, and any passage it asks about goes below it with a rule beside it.
+8. **Key terms: look it up.** Two or three words, at the end.
+
+Rules for the whole lesson:
+
+- Every part adds something new; nothing repeats between parts.
+- Paragraphs of no more than five lines on a phone.
+- Beliefs attributed, facts checkable, and no speech marks unless it's a real quotation.
+- The day's colour marks what's correct or the point to remember, never mistakes.
+- About a three-minute read.
+
+Data (planned): parts 4 and 5 are two new fields on each lesson, rendered under the headings "In daily life" and "With [virtue]", where the virtue is filled in from the day. Lessons without them render as before, so lessons can be upgraded in batches, alongside their diagrams.
