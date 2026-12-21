@@ -1406,18 +1406,18 @@ function render(){
   const noonMs=midnight(sel.y,sel.m,sel.d)+12*HOUR;
   const all=[...eventsFor(sel.y-1),...eventsFor(sel.y),...eventsFor(sel.y+1)].sort((a,b)=>a.t-b.t);
   const upcoming=all.filter(e=>e.t>midnight(sel.y,sel.m,sel.d)).slice(0,4);
-  const nextSol=all.find(e=>e.t>noonMs&&(e.lam===90||e.lam===270));
-  const daysTo=t=>Math.ceil((t-midnight(sel.y,sel.m,sel.d))/DAY);
+  const nextSol=all.find(e=>e.t>=midnight(sel.y,sel.m,sel.d)&&(e.lam===90||e.lam===270));
+  const daysTo=t=>Math.floor((t-midnight(sel.y,sel.m,sel.d))/DAY);
   const change=(st.len!=null&&stY.len!=null)?(st.len-stY.len)*60:null;
 
   $('dateTitle').textContent=`${new Intl.DateTimeFormat('en-GB',{timeZone:'UTC',weekday:'long'}).format(selUTC)} ${sel.d} ${MONTHS[sel.m-1]}`;
   $('lightHead').textContent='The light';
 
   let alm=`Day <b>${doy}</b> of ${yearLen} in ${sel.y}. `;
-  if(nextSol){const n=daysTo(nextSol.t);alm+=n===0?`<b>${nextSol.name}</b> today. `:`<b>${n} days</b> until the ${nextSol.name}. `;}
+  if(nextSol){const n=daysTo(nextSol.t);alm+=n===0?`The <b>${nextSol.name}</b> is today. `:`<b>${n} ${n===1?'day':'days'}</b> until the ${nextSol.name}. `;}
   if(change!=null){const sec=Math.abs(change*60),mm=Math.floor(sec/60),ss=Math.round(sec%60);
-    alm+=`Days are ${change<0?'shortening':'lengthening'} by <b>${mm}m ${String(ss).padStart(2,'0')}s</b> a day. `;}
-  if(mir)alm+=`The sun matches <b>${fShort.format(new Date(Date.UTC(mir.y,mir.m-1,mir.d)))}</b> for daylight.`;
+    alm+=`Days are ${change<0?'shortening':'lengthening'} by <b>${mm?`${mm}m ${String(ss).padStart(2,'0')}s`:`${ss} ${ss===1?'second':'seconds'}`}</b> a day. `;}
+  if(mir&&!(mir.y===sel.y&&mir.m===sel.m&&mir.d===sel.d)&&nextSol&&daysTo(nextSol.t)!==0)alm+=`The sun matches <b>${fShort.format(new Date(Date.UTC(mir.y,mir.m-1,mir.d)))}</b> for daylight.`;
   {const hv=VP[byDow(wd(sel))];{const pn=$('placeName');$('hEye').textContent=`Today in ${pn?pn.textContent:'your place'}`;}
   $('almanac').innerHTML=`${churchDay(sel).name} · <span class="dayp"><span class="asym" aria-hidden="true">${sy(hv.sym)}</span> Day of ${hv.gods.split(' · ')[1]?hv.gods.split(' · ')[1]+' / '+hv.planet:hv.planet}</span>`;}
   $('skyAlm').innerHTML=alm;
