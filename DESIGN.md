@@ -310,6 +310,16 @@ The first section of About. Weber's "disenchantment of the world" (1917) is name
 
 The example itself, or the argument being judged, sits under a 2px rule on its left (`sex` first paragraph, `sarg`). Commentary follows as plain text. A question comes first and the passage after it, never run together, and passages that are not real quotations take no speech marks. Data: an example or a question may be a string or [main, second]. An example of `null` hides the Example box, for a lesson whose diagram is its worked example.
 
+## Making it life-changing (agreed 21 December 2026)
+
+What turns reading into change. Do in this order; each one is drafted as it will look first.
+
+1. **Real users.** Start now: five people using it daily for a month, and saying where they stopped. Costs nothing, and shows which of the rest matter most.
+2. **A thread from day to day.** On Sunday the app asks which virtue you struggled with most; that virtue stays quietly at the top of every day the following week. One choice, nothing written, nothing stored but the choice. (This makes real the About line "carry whichever line stings into the next week".) Not the rejected reflection note or weekly chart.
+3. **A minimum for hard days.** One clear "If you do one thing today, do this", so missing the rest doesn't feel like failing. Mostly wording and order.
+4. **An arc across the year.** Done (21 December 2026): the four stages of the alchemical Great Work, one per quarter of the year wheel (Water: facing the shadow, nigredo; Air: clearing, albedo; Fire: waking, citrinitas; Earth: ripening, rubedo). Shown under the year wheel in Sky as one line for the day's virtue (`ARC`, `ARCL` 7 × 4 lines, `arcOf`), and explained in About › The year's circle with a spiral diagram: the circle turns every year, each turn deeper. Pairing stages with seasons is the app's own, and About says so. Tried on Practice and removed as noise.
+5. **Other people.** Share the day's virtue with one person and practise the same day together. Last, as it brings sharing and privacy questions.
+
 ## Next work (for a fresh session)
 
 1. **Content into data files**: lessons, prayers, thinkers, quotes and readings, each with a fixed shape.
@@ -321,7 +331,7 @@ The example itself, or the argument being judged, sits under a 2px rule on its l
 |---|---|---|
 | Grammar | The parts of speech | The sentence with each word's part of speech under it |
 | Grammar | Active and passive | The two sentences, arrows showing the doer moving |
-| Grammar | Word families | A word tree: spect- branching to respect, inspect, spectator |
+| Grammar | Word families | Done: the root spect (to look) branching to inspect, suspect, respect and prospect, root in the day colour; caption on suspect losing the b. Lesson also rebuilt to the lesson standard |
 | Grammar | Main and subordinate clauses | Two boxes, one nested in the other |
 | Grammar | The exact word | A scale from "very big" to "vast", the weak word struck through |
 | Grammar | Punctuation as breath | A sentence over a line marking short and long pauses |
@@ -339,7 +349,7 @@ The example itself, or the argument being judged, sits under a 2px rule on its l
 | Rhetoric | Opposites side by side | Chiasmus drawn as an X (A B / B A) |
 | Arithmetic | Squares and odd numbers | Dot squares growing by L-shapes |
 | Arithmetic | The Fibonacci numbers | The spiral of squares |
-| Arithmetic | Prime numbers | A 1–30 grid with the primes marked |
+| Arithmetic | Prime numbers | Planned: factor tree (60 = 2 × 2 × 3 × 5). The rewrite with the habit/analysis paragraph was rejected; redraft to the lesson standard before it next comes round |
 | Arithmetic | Perfect numbers | 6 drawn as its parts, 1 + 2 + 3 |
 | Arithmetic | Ratio and proportion | A bar split 2:3 |
 | Arithmetic | Zero and place value | Columns for thousands, hundreds, tens and units |
